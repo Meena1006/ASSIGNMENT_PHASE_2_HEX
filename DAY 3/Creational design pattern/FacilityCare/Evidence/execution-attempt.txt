@@ -1,0 +1,8 @@
+Command: dotnet --info
+/bin/bash: line 334: dotnet: command not found
+Exit code: 127
+
+Command: dotnet run -- --acceptance-tests
+/bin/bash: line 339: dotnet: command not found
+Exit code: 127
+No acceptance test could execute because dotnet was unavailable.

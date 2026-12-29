@@ -1,0 +1,21 @@
+digraph FacilityCare {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.35", nodesep="0.55", ranksep="0.70", labelloc=t, label="FacilityCare | Singleton relationships", fontname="DejaVu Sans", fontsize=20, fontcolor="#183653"];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#52697C", fontcolor="#314C64", arrowsize=0.75, penwidth=1.4];
+
+  menu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#517694" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DCEBF6"><B>ConsoleMenu</B></TD></TR><TR><TD ALIGN="LEFT">+ Run(): void</TD></TR></TABLE>>];
+  visitor [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#517694" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DCEBF6"><B>VisitorManagementModule</B></TD></TR><TR><TD ALIGN="LEFT">+ Configuration: FacilityConfiguration<BR ALIGN="LEFT"/>+ IsRegistrationAvailable: bool<BR ALIGN="LEFT"/>+ DisplayStatus(output): void</TD></TR></TABLE>>];
+  maintenance [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#517694" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DCEBF6"><B>MaintenanceModule</B></TD></TR><TR><TD ALIGN="LEFT">+ Configuration: FacilityConfiguration<BR ALIGN="LEFT"/>+ ChangeVisitorCapacity(int): bool<BR ALIGN="LEFT"/>+ ChangeMaintenanceMode(bool): void<BR ALIGN="LEFT"/>+ DisplayStatus(output): void</TD></TR></TABLE>>];
+  security [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="9" COLOR="#517694" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DCEBF6"><B>SecurityModule</B></TD></TR><TR><TD ALIGN="LEFT">+ Configuration: FacilityConfiguration<BR ALIGN="LEFT"/>+ DisplayStatus(output): void</TD></TR></TABLE>>];
+
+  singleton [label=<<TABLE BORDER="2" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" COLOR="#177B69" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#CBF0E6"><FONT COLOR="#145E50">«Singleton»</FONT><BR/><B>FacilityConfiguration</B></TD></TR><TR><TD ALIGN="LEFT">- SharedInstance: Lazy&lt;FacilityConfiguration&gt; {static}<BR ALIGN="LEFT"/>+ Instance: FacilityConfiguration {static}<BR ALIGN="LEFT"/>- FacilityConfiguration()<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>+ FacilityName: string {read-only}<BR ALIGN="LEFT"/>+ MaxVisitorCapacity: int {private set}<BR ALIGN="LEFT"/>+ IsMaintenanceModeEnabled: bool {private set}<BR ALIGN="LEFT"/>+ SecurityDeskExtension: int {read-only}<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>+ TrySetVisitorCapacity(int): bool<BR ALIGN="LEFT"/>+ SetMaintenanceMode(bool): void<BR ALIGN="LEFT"/>+ Display(output): void</TD></TR><TR><TD BGCOLOR="#E8F7F2"><B>One shared configuration object per process</B></TD></TR></TABLE>>];
+
+  {rank=same; visitor; maintenance; security;}
+  menu -> visitor [label="owns"];
+  menu -> maintenance [label="owns"];
+  menu -> security [label="owns"];
+
+  visitor -> singleton [label="reads via Instance"];
+  maintenance -> singleton [label="reads / updates via Instance"];
+  security -> singleton [label="reads via Instance"];
+}

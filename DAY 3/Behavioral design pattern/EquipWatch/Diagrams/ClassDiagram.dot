@@ -1,0 +1,24 @@
+digraph EquipWatch {
+  graph [rankdir=TB, bgcolor="white", pad="0.35", nodesep="0.35", ranksep="0.75", labelloc="t", label="EquipWatch | Observer design pattern", fontname="Arial Bold", fontsize=22];
+  node [shape=record, fontname="Arial", fontsize=11, style="filled", fillcolor="#F3F6FA", color="#375777", margin="0.14,0.10"];
+  edge [fontname="Arial", fontsize=10, color="#52697F", arrowsize=0.8];
+  Service [label="{EquipmentMonitoringService|GetEquipment(id)\lChangeStatus(id, status)\l}"];
+  Equipment [fillcolor="#DCEEFE", label="{Equipment\nPublisher|EquipmentId\lName\lStatus\l|Subscribe(observer)\lUnsubscribe(observer)\lChangeStatus(status)\l-NotifyObservers(event)\l}"];
+  Contract [fillcolor="#E2F4E7", label="{«interface»\nIEquipmentObserver|Name\l|Update(notification)\l}"];
+  Notification [label="{EquipmentNotification\nImmutable record|EquipmentId\lEquipmentName\lPreviousStatus\lNewStatus\lTimestamp\l}"];
+  Maintenance [label="{MaintenanceObserver|Warning / Stopped alerts}"];
+  Dashboard [label="{DashboardObserver|Displays every event}"];
+  Audit [label="{AuditObserver|In-memory history}"];
+  Safety [label="{SafetyObserver|Additional observer}"];
+  Failure [fillcolor="#FBE9E7", label="{FailingObserver|Throws intentionally}"];
+  Service -> Equipment [label="  owns 2 machines", dir=both, arrowhead=none, arrowtail=diamond];
+  Equipment -> Contract [label="  subscribes / notifies 0..*", dir=both, arrowhead=vee, arrowtail=odiamond];
+  Equipment -> Notification [label="creates", style=dashed];
+  Contract -> Notification [label="receives", style=dashed];
+  {rank=same; Maintenance; Dashboard; Audit; Safety; Failure;}
+  Contract -> Maintenance [style=dashed, dir=back, arrowtail=empty];
+  Contract -> Dashboard [style=dashed, dir=back, arrowtail=empty];
+  Contract -> Audit [style=dashed, dir=back, arrowtail=empty];
+  Contract -> Safety [style=dashed, dir=back, arrowtail=empty];
+  Contract -> Failure [style=dashed, dir=back, arrowtail=empty];
+}
