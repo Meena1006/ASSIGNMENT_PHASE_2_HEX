@@ -1,0 +1,68 @@
+﻿@model IEnumerable<ToolLend.Mvc.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipment Catalog";
+    var searchTerm = ViewData["SearchTerm"] as string;
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <p class="text-uppercase text-primary fw-semibold small mb-1">@ViewData["DepartmentName"] Department</p>
+            <h1 class="display-6 fw-bold mb-1">@ViewBag.ApplicationName</h1>
+            <p class="text-secondary mb-0">Browse and rent engineering equipment.</p>
+        </div>
+        <a asp-action="Rent" class="btn btn-primary">Rent Equipment</a>
+    </div>
+
+    <form asp-action="Index" method="get" class="row g-2 mb-4" role="search">
+        <div class="col-sm-8 col-md-6">
+            <label for="searchTerm" class="visually-hidden">Search equipment by name</label>
+            <input id="searchTerm" name="searchTerm" value="@searchTerm" class="form-control" placeholder="Search equipment by name" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Search</button>
+            @if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                <a asp-action="Index" class="btn btn-link">Clear</a>
+            }
+        </div>
+    </form>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Equipment ID</th>
+                        <th scope="col">Equipment Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Brand</th>
+                        <th scope="col" class="text-end">Daily Rental Cost</th>
+                        <th scope="col">&nbsp;</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var equipment in Model)
+                    {
+                        <tr>
+                            <td>@equipment.Id</td>
+                            <td class="fw-semibold">@equipment.Name</td>
+                            <td>@equipment.Category</td>
+                            <td>@equipment.Brand</td>
+                            <td class="text-end">@equipment.DailyRentalCost.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))</td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@equipment.Id" class="btn btn-sm btn-outline-secondary">View Details</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info" role="status">No equipment matched your search. Try another name.</div>
+    }
+</div>

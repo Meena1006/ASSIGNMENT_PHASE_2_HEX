@@ -1,0 +1,47 @@
+@model ToolLend.Mvc.Models.RentEquipmentViewModel
+
+@{
+    ViewData["Title"] = "Rent Equipment";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <a asp-action="Index" class="link-secondary text-decoration-none">&larr; Back to equipment</a>
+    </div>
+    <div class="card shadow-sm mx-auto" style="max-width: 640px;">
+        <div class="card-body p-4">
+            <h1 class="h3 mb-2">Rent Equipment</h1>
+            <p class="text-secondary mb-4">Submit an equipment rental request.</p>
+            <form asp-action="Rent" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                <div class="mb-3">
+                    <label asp-for="EquipmentId" class="form-label">Equipment</label>
+                    <select asp-for="EquipmentId" asp-items="ViewBag.EquipmentOptions" class="form-select">
+                        <option value="">Select equipment</option>
+                    </select>
+                    <span asp-validation-for="EquipmentId" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EmployeeName" class="form-label"></label>
+                    <input asp-for="EmployeeName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="EmployeeName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="RentalDays" class="form-label"></label>
+                    <input asp-for="RentalDays" class="form-control" min="1" max="7" />
+                    <span asp-validation-for="RentalDays" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit rental request</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

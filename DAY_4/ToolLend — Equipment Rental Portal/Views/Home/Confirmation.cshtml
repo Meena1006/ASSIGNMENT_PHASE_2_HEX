@@ -1,0 +1,29 @@
+@model ToolLend.Mvc.Models.RentalConfirmationViewModel
+
+@{
+    ViewData["Title"] = "Rental Request Submitted";
+}
+
+<div class="container py-4">
+    <div class="alert alert-success mx-auto" role="status" style="max-width: 720px;">
+        <h1 class="h3 alert-heading">Rental request submitted</h1>
+        <p class="mb-0">Your request has been received. Here is the rental summary:</p>
+    </div>
+    <div class="card shadow-sm mx-auto" style="max-width: 720px;">
+        <div class="card-body p-4">
+            <dl class="row mb-4">
+                <dt class="col-sm-5">Equipment</dt>
+                <dd class="col-sm-7">@Model.EquipmentName</dd>
+                <dt class="col-sm-5">Employee</dt>
+                <dd class="col-sm-7">@Model.EmployeeName</dd>
+                <dt class="col-sm-5">Rental days</dt>
+                <dd class="col-sm-7">@Model.RentalDays</dd>
+                <dt class="col-sm-5">Daily rental cost</dt>
+                <dd class="col-sm-7">@Model.DailyRentalCost.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))</dd>
+                <dt class="col-sm-5">Total rental cost</dt>
+                <dd class="col-sm-7 fw-bold">@Model.TotalRentalCost.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-IN"))</dd>
+            </dl>
+            <a asp-action="Index" class="btn btn-primary">Return to equipment</a>
+        </div>
+    </div>
+</div>
